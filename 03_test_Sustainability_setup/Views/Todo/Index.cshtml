@@ -1,0 +1,91 @@
+@model List<TodoViewModel>
+@{ ViewData["Title"] = "Overview"; }
+
+<style>
+    h1 {
+        font-size: 1.75rem;
+        font-weight: 700;
+        margin-bottom: 1.5rem;
+        color: #16213e;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        background: #fff;
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+    }
+
+    thead {
+        background: #16213e;
+        color: #fff;
+    }
+
+    th, td {
+        padding: 0.85rem 1.2rem;
+        text-align: left;
+    }
+
+    tbody tr {
+        border-bottom: 1px solid #e2e8f0;
+        transition: background 0.15s;
+    }
+
+    tbody tr:last-child { border-bottom: none; }
+    tbody tr:hover { background: #f0f4ff; }
+
+    .badge {
+        display: inline-block;
+        padding: 0.25rem 0.65rem;
+        border-radius: 999px;
+        font-size: 0.78rem;
+        font-weight: 600;
+    }
+
+    .badge-done       { background: #d1fae5; color: #065f46; }
+    .badge-inprogress { background: #fef3c7; color: #92400e; }
+    .badge-todo       { background: #e0e7ff; color: #3730a3; }
+
+    .link-details {
+        color: #3b4fe4;
+        text-decoration: none;
+        font-weight: 500;
+    }
+
+    .link-details:hover { text-decoration: underline; }
+</style>
+
+<h1>My Tasks</h1>
+
+<table>
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>Status</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var task in Model)
+        {
+            var badgeClass = task.Status switch
+            {
+                "Done"        => "badge-done",
+                "In Progress" => "badge-inprogress",
+                _             => "badge-todo"
+            };
+            <tr>
+                <td>@task.Title</td>
+                <td><span class="badge @badgeClass">@task.Status</span></td>
+                <td>
+                    <a class="link-details"
+                       asp-controller="Todo"
+                       asp-action="Details"
+                       asp-route-id="@task.Id">View details</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

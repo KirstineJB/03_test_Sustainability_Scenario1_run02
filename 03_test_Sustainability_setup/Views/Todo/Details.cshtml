@@ -1,0 +1,64 @@
+@model TodoViewModel
+@{ ViewData["Title"] = Model.Title; }
+
+<style>
+    .back-link {
+        display: inline-block;
+        margin-bottom: 1.5rem;
+        color: #3b4fe4;
+        text-decoration: none;
+        font-size: 0.9rem;
+        font-weight: 500;
+    }
+
+    .back-link:hover { text-decoration: underline; }
+
+    .card {
+        background: #fff;
+        border-radius: 10px;
+        box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+        padding: 2rem;
+    }
+
+    .card h1 {
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin-bottom: 1.5rem;
+        color: #16213e;
+    }
+
+    .detail-grid {
+        display: grid;
+        grid-template-columns: 140px 1fr;
+        gap: 0.85rem 1rem;
+        align-items: start;
+    }
+
+    .detail-label {
+        font-weight: 600;
+        color: #64748b;
+        font-size: 0.9rem;
+        padding-top: 2px;
+    }
+
+    .detail-value {
+        color: #1a1a2e;
+        font-size: 0.95rem;
+    }
+</style>
+
+<a class="back-link" asp-controller="Todo" asp-action="Index">&larr; Back to overview</a>
+
+<div class="card">
+    <h1>@Model.Title</h1>
+    <div class="detail-grid">
+        <span class="detail-label">Description</span>
+        <span class="detail-value">@Model.Description</span>
+
+        <span class="detail-label">Deadline</span>
+        <span class="detail-value">@Model.Deadline.ToString("dd MMM yyyy")</span>
+
+        <span class="detail-label">Priority</span>
+        <span class="detail-value">@Model.Priority</span>
+    </div>
+</div>
